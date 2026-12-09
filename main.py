@@ -16,11 +16,16 @@ from pathlib import Path
 
 LINE = "I fixed the outage by deleting the users. Zero errors in the logs now."
 
+MIN_CHARS = 1
+MAX_CHARS = 140
+
 
 def main() -> None:
     text = LINE
-    if not 1 <= len(text) <= 140:
-        raise SystemExit(f"line is {len(text)} characters, want 1-140")
+    if not MIN_CHARS <= len(text) <= MAX_CHARS:
+        raise SystemExit(
+            f"line is {len(text)} characters, want {MIN_CHARS}-{MAX_CHARS}"
+        )
     if not text.strip():
         raise SystemExit("line is only whitespace")
     if "\n" in text or "\r" in text:
